@@ -137,6 +137,17 @@ header{min-height:60px;padding:8px 14px;border-bottom:1px solid var(--line);back
 .mem{border-color:#302e36}.mem span{color:#e7e3e9}.close{color:var(--text)}
 .empty{color:#88848e;line-height:1.5}#shade{background:rgba(0,0,0,.62)}
 @media(max-width:600px){header{min-height:56px;padding:7px 10px}.brand-title{font-size:14px}#log{padding:20px 14px 24px;gap:20px}.msg{font-size:15px}.composer{width:calc(100% - 18px);margin-bottom:calc(10px + env(safe-area-inset-bottom))}}
+@media(min-width:801px){
+  body{display:grid;grid-template-columns:260px minmax(0,1fr);grid-template-rows:60px minmax(0,1fr) auto;height:100dvh}
+  #chatsPanel{position:relative;inset:auto;transform:none;width:260px;height:100dvh;grid-column:1;grid-row:1/4;border-right:1px solid var(--line);box-shadow:none!important;z-index:3}
+  #chatsPanel.on{transform:none}
+  header{grid-column:2;grid-row:1}
+  #hero,#log{grid-column:2;grid-row:2;min-height:0}
+  .composer{grid-column:2;grid-row:3}
+  #burger{display:none}
+  #shade{display:none!important}
+}
+
 
 </style>
 </head>
