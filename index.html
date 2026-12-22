@@ -245,7 +245,7 @@ const BOT_ICON = '<svg width="34" height="34" viewBox="0 0 24 24" class="ic" sty
 
 /* Colab / Gradio API bridge */
 function getApiBase() {
-  return (load("buzyaApiUrl", "") || "").trim().replace(/\\/+$/, "");
+  return (load("buzyaApiUrl", "") || "").trim().replace(new RegExp("/+$"), "");
 }
 async function gradioCall(apiName, data) {
   const base = getApiBase();
@@ -260,7 +260,7 @@ async function gradioCall(apiName, data) {
   const response = await fetch(base + "/gradio_api/call/" + apiName + "/" + started.event_id);
   const stream = await response.text();
   if (!response.ok) throw new Error("Colab API вернул HTTP " + response.status);
-  const lines = stream.split(/\\r?\\n/).filter((line) => line.startsWith("data:"));
+  const lines = stream.split("\n").filter((line) => line.trimStart().startsWith("data:"));
   if (!lines.length) throw new Error("Colab не вернул результат.");
   const payload = JSON.parse(lines[lines.length - 1].slice(5).trim());
   if (payload && payload.error) throw new Error(payload.error);
