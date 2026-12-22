@@ -47,17 +47,45 @@ def load_database():
         try:
             with open(DATA_FILE, "r", encoding="utf-8") as file:
                 data = json.load(file)
+
             if isinstance(data, dict):
-                data.setdefault("chats", [])
+                # Migration from the earlier Colab prototype:
+                # old chats were stored as a dict and memory as one string.
+                old_chats = data.get("chats", [])
+                if isinstance(old_chats, dict):
+                    converted = []
+                    for index, (chat_id, old_chat) in enumerate(old_chats.items()):
+                        if not isinstance(old_chat, dict):
+                            continue
+                        converted.append({
+                            "id": str(chat_id),
+                            "ts": index + 1,
+                            "title": old_chat.get("title", "Без названия"),
+                            "messages": old_chat.get("messages", []),
+                            "trust": old_chat.get("trust", 65)
+                        })
+                    data["chats"] = converted
+
+                old_memory = data.get("memory", [])
+                if isinstance(old_memory, str):
+                    data["memory"] = [
+                        line.strip().lstrip("-• ").strip()
+                        for line in old_memory.splitlines()
+                        if line.strip()
+                    ]
+                elif not isinstance(old_memory, list):
+                    data["memory"] = []
+
                 data.setdefault("curId", None)
-                data.setdefault("memory", [])
                 data.setdefault("cfg", {})
+                if data["chats"] and not data.get("curId"):
+                    data["curId"] = data["chats"][-1].get("id")
                 return data
+
         except Exception as error:
             print("Не удалось прочитать базу:", error)
-    return {"chats": [], "curId": None, "memory": [], "cfg": {}}
 
-DB = load_database()
+    return {"chats": [], "curId": None, "memory": [], "cfg": {}}
 
 def save_database():
     with DATA_LOCK:
