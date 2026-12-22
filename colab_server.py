@@ -51,6 +51,7 @@ def load_database():
             if isinstance(data, dict):
                 # Migration from the earlier Colab prototype:
                 # old chats were stored as a dict and memory as one string.
+                data.setdefault("chats", [])
                 old_chats = data.get("chats", [])
                 if isinstance(old_chats, dict):
                     converted = []
@@ -65,6 +66,8 @@ def load_database():
                             "trust": old_chat.get("trust", 65)
                         })
                     data["chats"] = converted
+                elif not isinstance(old_chats, list):
+                    data["chats"] = []
 
                 old_memory = data.get("memory", [])
                 if isinstance(old_memory, str):
