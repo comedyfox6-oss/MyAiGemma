@@ -1,16 +1,16 @@
 {
-  "name": "Gemma",
-  "short_name": "Gemma",
+  "name": "Бузя 4.5",
+  "short_name": "Бузя",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#ffffff",
-  "theme_color": "#ffffff",
+  "background_color": "#101014",
+  "theme_color": "#101014",
   "icons": [
     {
-      "src": "apple-touch-icon.png.jpg",
-      "sizes": "1169x1104",
-      "type": "image/jpeg",
+      "src": "buzya-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
       "purpose": "any"
     }
   ]
