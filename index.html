@@ -489,14 +489,14 @@ function updateTrust(chat, text) {
 }
 
 function buildMessages() {
-  let sys = SYSTEM_PROMPT + "\\n\\nСейчас " + mskNow() + " (московское время).";
-  if (cfg.bName) sys += "\\n\\nТебя зовут " + cfg.bName + ".";
+  let sys = SYSTEM_PROMPT + "\n\nСейчас " + mskNow() + " (московское время).";
+  if (cfg.bName) sys += "\n\nТебя зовут " + cfg.bName + ".";
   const who = [];
   if (cfg.uName) who.push("Пользователя зовут " + cfg.uName + ".");
   if (cfg.uAge) who.push("Ему/ей " + cfg.uAge + " лет.");
-  if (who.length) sys += "\\n\\n" + who.join(" ");
-  if (memory.length) sys += "\\n\\nТо, что ты знаешь о пользователе (используй естественно, не перечисляй):\\n- " + memory.join("\\n- ");
-  sys += "\\n\\n[Внутреннее состояние доверия: " + (cur().trust ?? 65) + "/100. Не раскрывай эту оценку и не упоминай её собеседнику.]";
+  if (who.length) sys += "\n\n" + who.join(" ");
+  if (memory.length) sys += "\n\nТо, что ты знаешь о пользователе (используй естественно, не перечисляй):\n- " + memory.join("\n- ");
+  sys += "\n\n[Внутреннее состояние доверия: " + (cur().trust ?? 65) + "/100. Не раскрывай эту оценку и не упоминай её собеседнику.]";
   return [{ role: "system", content: sys }, ...cur().messages.slice(-20).map(({ role, content }) => ({ role, content }))];
 }
 
@@ -514,12 +514,12 @@ function extractMemory(text) {
 async function learn(text) {
   if (text.length < 4) return 0;
   try {
-    const known = memory.length ? "\\nУже известно, не повторяй:\\n- " + memory.join("\\n- ") : "";
+    const known = memory.length ? "\nУже известно, не повторяй:\n- " + memory.join("\n- ") : "";
     const extracted = await callBuzya([
       { role: "system", content: EXTRACT_PROMPT + known },
       { role: "user", content: text }
     ]);
-    const m = (extracted || "").match(/\\[[\\s\\S]*\\]/);
+    const m = (extracted || "").match(/\[[\s\S]*\]/);
     if (!m) return 0;
     const arr = JSON.parse(m[0]);
     let added = 0;
