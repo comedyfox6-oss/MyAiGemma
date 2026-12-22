@@ -112,6 +112,9 @@ body{background:var(--bg)!important;color:var(--text)}
 header{min-height:60px;padding:8px 14px;border-bottom:1px solid var(--line);background:#101014}
 .circle,.pill button{background:#19191f;border:1px solid var(--line);color:var(--text)}
 .circle{width:42px;height:42px}.pill{border:1px solid var(--line);border-radius:13px}.pill button{width:42px;height:40px}
+ .mascot{display:none!important}.time{display:none!important}
+.new-chat-drawer{margin:14px 14px 8px;height:42px;border:1px solid #39353f;border-radius:12px;background:#211d24;color:#f4edf1;text-align:left;padding:0 13px;font-size:13px}
+.new-chat-drawer:hover{background:#2b222b;border-color:#76505a}
 .clock{display:none!important}.brand-title{position:absolute;left:50%;transform:translateX(-50%);font-size:15px;font-weight:700;letter-spacing:.04em;pointer-events:none}
 #log{width:min(900px,100%);margin:0 auto;padding:26px 22px 34px;gap:22px}
 .row{width:100%;max-width:100%;align-items:flex-start;gap:12px}.row .av{display:none}
@@ -174,6 +177,7 @@ header{min-height:60px;padding:8px 14px;border-bottom:1px solid var(--line);back
 
 <!-- левая панель: только чаты -->
 <aside class="drawer" id="chatsPanel">
+  <button class="new-chat-drawer" id="newDrawer" type="button">＋ Новый чат</button>
   <div class="search">
     <svg width="20" height="20" viewBox="0 0 24 24" class="ic"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
     <input type="text" id="q" placeholder="Поиск в содержимом чата...">
@@ -188,7 +192,7 @@ header{min-height:60px;padding:8px 14px;border-bottom:1px solid var(--line);back
 
 <!-- правая панель: настройки -->
 <aside class="drawer" id="setPanel">
-  <div class="dhead"><span>Настройки</span><button class="close" id="closeSet" aria-label="Закрыть">&times;</button></div>
+  <div class="dhead"><span>Настройки Бузи</span><button class="close" id="closeSet" aria-label="Закрыть">&times;</button></div>
   <div class="dbody">
 
     <h4>Ты</h4>
@@ -595,6 +599,7 @@ $("meRow").onclick = openSettings;
 $("closeSet").onclick = closePanels;
 $("shade").onclick = closePanels;
 $("newTop").onclick = newChat;
+$("newDrawer").onclick = newChat;
 $("q").addEventListener("input", renderChatList);
 $("apiUrl").addEventListener("change", () => {
   localStorage.setItem("buzyaApiUrl", JSON.stringify($("apiUrl").value.trim()));
